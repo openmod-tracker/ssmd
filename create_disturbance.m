@@ -1,7 +1,27 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Calculates the vector of disturbances
+%
+% @author Andrea Angioni <aangioni@eonerc.rwth-aachen.de>
+% @copyright 2018, Institute for Automation of Complex Power Systems, EONERC
+% @license GNU General Public License (version 3)
+%
+% Statespacemodeldistribution
+%
+% This program is free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% any later version.
+%
+% This program is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%
+% You should have received a copy of the GNU General Public License
+% along with this program.  If not, see <http://www.gnu.org/licenses/>.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 function [d] = create_disturbance(DM,VS)
-
 Gx = 0; d = 0;  
-inv_count = find(DM.grid_supp+DM.grid_form,1,'last');
 if (DM.PCC == 1) || sum(DM.grid_supp)>0
     if DM.PCC == 1
         d(1,1) = DM.Eod*(sqrt(VS.var_disturbance_relative(1,1))*randn(1));

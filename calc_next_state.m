@@ -1,10 +1,31 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Calculates the next point in time of the state by exploiting the
+% transition matrix
+%
+% @author Andrea Angioni <aangioni@eonerc.rwth-aachen.de>
+% @copyright 2018, Institute for Automation of Complex Power Systems, EONERC
+% @license GNU General Public License (version 3)
+%
+% Statespacemodeldistribution
+%
+% This program is free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% any later version.
+%
+% This program is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%
+% You should have received a copy of the GNU General Public License
+% along with this program.  If not, see <http://www.gnu.org/licenses/>.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 function   [delta_t,P_t,Q_t,fi_d_t,fi_q_t,gamma_d_t,gamma_q_t,ild_t,ilq_t,vod_t,voq_t,fi_PLL_t,...
     i_LD_t,i_LQ_t,i_lineD_t,i_lineQ_t,i_lineD0_t,i_lineQ0_t,i_lineA0_t,i_lineP0_t,i_lineA_t,i_lineP_t,ioD_t,ioQ_t,vbD_t,vbQ_t,vbA_t,vbP_t]...
     = calc_next_state(Tmatrix,Forz_matrix,Dist_matrix,CLINE_tot,Nload,Nnode,Nline,plac_load,grid_form,grid_supp,grid_supp_PV,grid_supp_PQ,ref,PCC,NGS,NGF,...
     delta,P,Q,fi_d,fi_q,gamma_d,gamma_q,ild,ilq,vod,voq,fi_PLL,i_LD,i_LQ,i_lineD,i_lineQ,i_lineD0,i_lineQ0,...
     var_disturbance_relative,Voqn,Eod,Eoq,G,Pg,P_obj,Q_obj,V0,rc,ki_PLL,kp_PLL,time_delta,u,d)
-% in this function we calculate the next point in time of the state by exploiting the
-% transition matrix
 %1 - we calculate the state at t0
 inv_count = find(grid_supp+grid_form,1,'last');
 x_status = zeros(11*NGF+10*NGS+2*Nload+2*(Nline+PCC),5);
