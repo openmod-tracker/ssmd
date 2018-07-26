@@ -110,7 +110,7 @@ time_test = linspace(0,time_delta*Nt,Nt);
 plot_evolution_figure(vbD_t,vbQ_t, ioD_t,ioQ_t,i_lineA_t,i_lineP_t,i_lineA0_t,i_lineP0_t,time_test,DM.Nnode,DM.Nline,DM.PCC,DM.plac_inv_tot,DM.plac_load)
 end
 case2='eigenvalues after time evolution'
-[eigA,t_cost,damp,pulse,part_fact,eig_index] = calc_eig(Atot);
+[~,~,~,~,~,~] = calc_eig(Atot);
 
 end
 

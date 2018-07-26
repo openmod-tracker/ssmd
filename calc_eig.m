@@ -93,6 +93,7 @@ if number_positive_eigenvalues > 0
     eigA_pos
 end
 if plot_eig == 1
+	figure
     plot(eig_index(:,2),eig_index(:,3),'o')
     grid 'on'
     axis([-2000 0 -2*1e4 2*1e4 ])
