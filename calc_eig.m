@@ -21,7 +21,15 @@
 % along with this program.  If not, see <http://www.gnu.org/licenses/>.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 function [eigA,t_cost,damp,pulse,part_fact,eig_index]=calc_eig(Atot)
-% function to calculate eigenvalues and modes paramters
+%eigA:
+%1st column: numeric index of the eigenvalue 
+%2nd column: real part eig
+%3rd column: imaginary part eig
+%4th column: time constant
+%5th column: pulse
+%6th column: damping factor
+%7th column: inverse of the absolute value of the eigenvalues
+
 [right_eig,eigA,left_eig]=eig(Atot);
 eigA=diag(eigA);
 number_eigenvalues=size(eigA,1);
@@ -58,15 +66,15 @@ eig_index(:,2)=imag(eigA);
 for i = 1:size(eigA,1)
     if i > 1
         if real(eigA(i)) == real(eigA(i-1)) %eig with same real value
-            pulse(n_mode,1) = sqrt(real(eigA(i))^2+imag(eigA(i))^2)/(2*pi);
-            damp(n_mode,1) = -real(eigA(i))/(2*pi*pulse(n_mode,1));
+            pulse(n_mode,1) = sqrt(real(eigA(i))^2+imag(eigA(i))^2);
+            damp(n_mode,1) = -real(eigA(i))/(pulse(n_mode,1));
             t_cost(n_mode,1) = -real(eigA(i))^-1;
             
             eig_index(i,3) = t_cost(n_mode,1);
-            eig_index(i,4) = damp(n_mode,1);
-            eig_index(i-1,4) = damp(n_mode,1);
-            eig_index(i,5) = pulse(n_mode,1);
-            eig_index(i-1,5) = pulse(n_mode,1);
+            eig_index(i,5) = damp(n_mode,1);
+            eig_index(i-1,5) = damp(n_mode,1);
+            eig_index(i,4) =  pulse(n_mode,1);
+            eig_index(i-1,4) = pulse(n_mode,1);
         else
             n_mode=n_mode+1;
             t_cost(n_mode,1) = -real(eigA(i))^-1;
@@ -91,6 +99,8 @@ end
 
 [imag_order,map_order] = sort(eig_index(:,1),1);
 
+part_fact = part_fact(map_order);
+
 eig_index1 = eig_index(:,1);
 eig_index1b = eig_index1(map_order);
 
@@ -109,6 +119,13 @@ eig_index5b = eig_index5(map_order);
 eig_index = [eig_index1b,eig_index2b,eig_index3b,eig_index4b,eig_index5b];
 eig_index = [[1:size(eigA,1)]',eig_index];
 eig_index = [eig_index,(eig_index(:,2).^2 + eig_index(:,3).^2).^(-0.5)]; % we add the inverse of the absolute value of the eigenvalues
+%1st column: numeric index of the eigenvalue 
+%2nd column: real part eig
+%3rd column: imaginary part eig
+%4th column: time constant
+%5th column: pulse
+%6th column: damping factor
+%7th column: inverse of the absolute value of the eigenvalues
 max_eig = max (real(eigA))
 if number_positive_eigenvalues > 0
     number_positive_eigenvalues
