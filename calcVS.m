@@ -20,7 +20,7 @@
 % You should have received a copy of the GNU General Public License
 % along with this program.  If not, see <http://www.gnu.org/licenses/>.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-function [VS] = calc_VS(DM,unc_disturb_Eo,unc_disturb_G,unc_distur_PQ)
+function [VS] = calcvs(DM,unc_disturb_Eo,unc_disturb_G,unc_distur_PQ)
 
 PCC = DM.PCC ;
 grid_supp = DM.grid_supp ;

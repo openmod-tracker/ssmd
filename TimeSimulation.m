@@ -40,7 +40,7 @@ catch
     time_delta = 1e-3; %time resolution of the test
     Ntime = 5*1e3; %number of time points to simulate
     unc_disturb_Eo1 = 0.00;unc_disturb_G1  = 0.00;unc_distur_PQ1 = 0.00;
-    [VS] = calc_VS(DM,unc_disturb_Eo1,unc_disturb_G1,unc_distur_PQ1);
+    [VS] = calcVS(DM,unc_disturb_Eo1,unc_disturb_G1,unc_distur_PQ1);
     [SD] = StatusRegime(Ntime,time_delta,DM,SD,VS,print_figure);
     save(name_save,'DM','SD','VS')
 end
@@ -55,7 +55,7 @@ Nt = floor(1*(time_delta^-1));%number of time points to simulate
 unc_disturb_Eo = 0.0; %0.01 if you want to include a certain uncertainty of the slack bus
 unc_disturb_G  = 0.0; %0.01 if you want to include a certain uncertainty of the sun irradation 
 unc_distur_PQ  = 0.0; %0.01 if you want to include a certain uncertainty of the PQ set points
-[VS] = calc_VS(DM,unc_disturb_Eo,unc_disturb_G,unc_distur_PQ);
+[VS] = calcVS(DM,unc_disturb_Eo,unc_disturb_G,unc_distur_PQ);
 
 case_test = 0;
 %case_test = 1;%PQ ramp
