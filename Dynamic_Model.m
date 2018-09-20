@@ -26,6 +26,7 @@ function [DM,SD] = Dynamic_Model( Nnodes)
 
 DM = struct;
 
+Sn = 10000;
 Vn = 85; %nominal voltage in V
 f = 60; %system nominal frequency in Hz
 wPLL = 2*pi*f;  %PLL initial measured frequency
@@ -183,6 +184,7 @@ DM.Nnode = size(DM.nodes,2);
 DM.Nline = size(DM.topology,2);
 
 %general parameters
+DM.Sn = Sn;
 DM.f = f;
 DM.Vn = Vn;
 DM.wn = 2*pi*f; %general control parameters
