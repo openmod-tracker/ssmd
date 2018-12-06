@@ -61,44 +61,87 @@ G = 1000/Gnom;%Initial irradiance, in pu
 Pmax = 10;%Nominal power output by the PV for nominal irradiance
 
 
-if Nnodes == 10 %11 bus network, some parameters are updated with regards to the general model
+
+
+if Nnodes == 10.2 %11 bus network LV with new parameters
 DM.topology = [1,2,3,4,5,3,7,8,9;...
                2,3,4,5,6,7,8,9,10]; %10 lines
            
 DM.nodes     =    [1,2,3,4,5,6,7,8,9,10];
 DM.grid_form =    [0,0,0,0,0,0,0,0,0,0];%insert inverters id in incremental order, 0 if not present
 DM.grid_supp_PV = [0,0,0,0,0,0,0,0,0,0]; %position of grid forming inverters, the other are grid supporting inverters
-DM.grid_supp_PQ = [0,0,1,1,1,1,1,1,1,1]; %position of grid forming inverters, the other are grid supporting inverters
-DM.plac_load =    [1,1,0,0,0,0,0,0,0,0];%insert loads id (1 if present 0 if not present)
+DM.grid_supp_PQ = [0,0,1,1,0,1,1,1,0,1]; %position of grid forming inverters, the other are grid supporting inverters
+DM.plac_load =    [1,1,0,0,1,0,0,0,1,0];%insert loads id (1 if present 0 if not present)
 DM.PCC = 1; %if zero the microgrid is deconnected, if 1 it is connected to PCC
 f = 50;
 Vn = 310;
-rline = 0.1*[1.4027 ;1.4027 ;0.3006 ;0.3006 ; 0.7515 ;  0.6513 ;      0.4008;    0.4008 ;    0.1503 ];
-Lline = 0.1*[0.00638;0.00638;0.00156;0.00156; 0.00341;  0.002962;   0.0018232;  0.0018232;   0.000683];
+rline = 0.035*ones(10,1);
+Lline = (4.38e-5)*ones(10,1);
 Rcc = 1e-4; 
 Lcc = 1e-4;
 
-kpv_d = 0.001; kpv_q = 0.001;
-kiv_d = 0.05; kiv_q = 0.05; %kiv_d = 0.005; kiv_q = 0.005; 
-kpc_d = 3.77; kpc_q = 3.77;
-kic_d = 1400; kic_q = 1400;
+kpv_d = 0; kpv_q = 0;
+kiv_d = 0.2; kiv_q = 0.2; 
+kpc_d = 0.95; kpc_q = 0.95;
+kic_d = 490.11; kic_q = 490.11;
 wc    = 31.41;
  
-rc = 0.1;
-Cf = 150e-6;
+rc = 0.1; rf = 0.1;
+Cf = 4.024e-6; 
 Lf = 0.03;
-rf = 0.1;
 
 transf_fact = (2/3);
  
 Pg =  transf_fact * 1000; %load
 Qg =  transf_fact * 400; %load
 PF1 = Pg/sqrt(Pg^2+Qg^2); 
-PF = 1 * ones(size(DM.nodes,2),1);
+PF = 0.95 * ones(size(DM.nodes,2),1);
 PF(find(DM.plac_load)) = PF1;
 
 P_obj =  transf_fact * 500;%generation
 Q_obj =  transf_fact * 200;%load
+Sn = 40000;
+
+ 
+elseif Nnodes == 10.4 %11 bus network MV with new parameters
+DM.topology = [1,2,3,4,5,3,7,8,9;...
+               2,3,4,5,6,7,8,9,10]; %10 lines
+           
+DM.nodes     =    [1,2,3,4,5,6,7,8,9,10];
+DM.grid_form =    [0,0,0,0,0,0,0,0,0,0];%insert inverters id in incremental order, 0 if not present
+DM.grid_supp_PV = [0,0,0,0,0,0,0,0,0,0]; %position of grid forming inverters, the other are grid supporting inverters
+DM.grid_supp_PQ = [0,0,1,1,0,1,1,1,0,1]; %position of grid forming inverters, the other are grid supporting inverters
+DM.plac_load =    [1,1,0,0,1,0,0,0,1,0];%insert loads id (1 if present 0 if not present)
+DM.PCC = 1; %if zero the microgrid is deconnected, if 1 it is connected to PCC
+f = 50;
+Vn = 16300;
+rline = 0.056*ones(10,1);
+Lline = 0.00025*ones(10,1);
+Rcc = 0.04; 
+Lcc = 0.0069;
+
+kpv_d = 0; kpv_q = 0;
+kiv_d = 0.0038; kiv_q = 0.0038; 
+kpc_d = 231.86; kpc_q = 231.86;
+kic_d = 84111.34; kic_q = 84111.34;
+wc    = 31.41;
+ 
+rc = 0.1; rf = 0.1;
+Cf = 1.819e-08; 
+Lf = 0.426;
+
+transf_fact = (2/3);
+ 
+Pg =  transf_fact * 1000; %load
+Qg =  transf_fact * 400; %load
+PF1 = Pg/sqrt(Pg^2+Qg^2); 
+PF = 0.95 * ones(size(DM.nodes,2),1);
+PF(find(DM.plac_load)) = PF1;
+
+P_obj =  transf_fact * 500;%generation
+Q_obj =  transf_fact * 200;%load
+Sn = 500000;
+
 
 elseif Nnodes == 9
 %grid with 10 bus radial
@@ -125,6 +168,47 @@ DM.plac_load =    [0,0,1,0,1];%insert loads id (1 if present 0 if not present)
 DM.PCC = 1; %if zero the microgrid is deconnected, if 1 it is connected to PCC
 rline = rline* ones(size(DM.topology,2),1);
 Lline = Lline* ones(size(DM.topology,2),1);
+
+
+elseif Nnodes == 10 %11 bus network LV from papers, some parameters are updated with regards to the general model
+DM.topology = [1,2,3,4,5,3,7,8,9;...
+               2,3,4,5,6,7,8,9,10]; %10 lines
+           
+DM.nodes     =    [1,2,3,4,5,6,7,8,9,10];
+DM.grid_form =    [0,0,0,0,0,0,0,0,0,0];%insert inverters id in incremental order, 0 if not present
+DM.grid_supp_PV = [0,0,0,0,0,0,0,0,0,0]; %position of grid forming inverters, the other are grid supporting inverters
+DM.grid_supp_PQ = [0,0,1,1,1,1,1,1,1,1]; %position of grid forming inverters, the other are grid supporting inverters
+DM.plac_load =    [1,1,0,0,0,0,0,0,0,0];%insert loads id (1 if present 0 if not present)
+DM.PCC = 1; %if zero the microgrid is deconnected, if 1 it is connected to PCC
+f = 50;
+Vn = 310;
+rline = 0.1*[1.4027 ;1.4027 ;0.3006 ;0.3006 ; 0.7515 ;  0.6513 ;      0.4008;    0.4008 ;    0.1503 ];
+Lline = 0.1*[0.00638;0.00638;0.00156;0.00156; 0.00341;  0.002962;   0.0018232;  0.0018232;   0.000683];
+
+Rcc = 0.004; 
+Lcc = 4.4e-5;
+
+kpv_d = 0.001; kpv_q = 0.001;
+kiv_d = 0.05; kiv_q = 0.05; %kiv_d = 0.005; kiv_q = 0.005; 
+kpc_d = 3.77; kpc_q = 3.77;
+kic_d = 1400; kic_q = 1400;
+wc    = 31.41;
+ 
+rc = 0.1;
+Cf = 150e-6;
+Lf = 0.03;
+rf = 0.1;
+
+transf_fact = (2/3);
+ 
+Pg =  transf_fact * 1000; %load
+Qg =  transf_fact * 400; %load
+PF1 = Pg/sqrt(Pg^2+Qg^2); 
+PF = 1 * ones(size(DM.nodes,2),1);
+PF(find(DM.plac_load)) = PF1;
+
+P_obj =  transf_fact * 500;%generation
+Q_obj =  transf_fact * 200;%load
 
 
 elseif Nnodes == 4

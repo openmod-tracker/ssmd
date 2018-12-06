@@ -26,7 +26,7 @@ function [ SD,vbD_t,vbQ_t, i_lineD_t,i_lineQ_t,ioD_t,ioQ_t] = TimeTest( Nt, time
 [Atot,B_input,B_disturbance,CLINE_tot] = calc_A_B_matrices(DM,SD);
 [ Tmatrix,Forz_matrix,Dist_matrix] = calc_TDF(time_delta,Atot,B_input,B_disturbance);
 vbD_t = zeros(DM.Nnode,Nt);vbQ_t = zeros(DM.Nnode,Nt);i_lineD_t = zeros(DM.Nline,Nt);i_lineQ_t = zeros(DM.Nline,Nt);
-[d] = FilteredDisturbance(DM,VS,Nt);
+[d] = FilteredDisturbanceM(DM,VS,Nt);
 [u] = create_input(DM,0,1);  
 control_change = 0;
 Gx = 0;
