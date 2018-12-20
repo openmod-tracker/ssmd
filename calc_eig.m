@@ -126,7 +126,7 @@ eig_index = [eig_index,(eig_index(:,2).^2 + eig_index(:,3).^2).^(-0.5)]; % we ad
 %5th column: pulse
 %6th column: damping factor
 %7th column: inverse of the absolute value of the eigenvalues
-max_eig = max (real(eigA))
+max_eig = max (real(eigA));
 if number_positive_eigenvalues > 0
     number_positive_eigenvalues
     eigA_pos
